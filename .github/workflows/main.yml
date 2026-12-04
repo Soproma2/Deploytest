@@ -34,5 +34,5 @@ jobs:
             - name: Deploy to Github Pages
               uses: JamesIves/github-pages-deploy-action@v4
               with:
-                folder: dist/Deploytest/browser
+                folder: dist/deploytest/browser
                 clean: false  
