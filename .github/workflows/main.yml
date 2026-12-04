@@ -1,38 +1,38 @@
 name: Deploy
 
 on:
-    push:
-        branches: [master]
-        
+  push:
+    branches: [main]
+
 permissions:
-    contents: write
-    
+  contents: write
+
 jobs:
-    deploy:
-        runs-on: ubuntu-latest
-        
-        steps:
-            - name: Checkout
-              uses: actions/checkout@v4
+  deploy:
+    runs-on: ubuntu-latest
 
-            - name: Setup node js
-              uses: actions/setup-node@v4
-              with:
-                node-version: 24
-                cache: 'npm'
-                
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-            - name: Install packages
-              run: npm install
-              
-            - name: Test project
-              run: npm test -- --watch=false
-              
-            - name: Build project
-              run: npm run build -- --configuration production --base-href /Deploytest/
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'npm'
 
-            - name: Deploy to Github Pages
-              uses: JamesIves/github-pages-deploy-action@v4
-              with:
-                folder: dist/Deploytest/browser
-                clean: false  
+      - name: Install packages
+        run: npm ci
+
+      - name: Test project
+        run: npm test -- --watch=false
+
+      - name: Build project
+        run: npm run build -- --configuration production --base-href /Deploytest/
+
+      - name: Deploy to GitHub Pages
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          branch: gh-pages
+          folder: dist/Deploytest/browser
+          clean: true
