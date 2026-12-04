@@ -22,7 +22,8 @@ jobs:
           cache: 'npm'
 
       - name: Install packages
-        run: npm ci
+        # run: npm ci
+        run: npm install
 
       - name: Test project
         run: npm test -- --watch=false
